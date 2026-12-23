@@ -42,13 +42,6 @@ impl<B: BufMut> BitWriter<B> {
         self.write(value & ((1 << k) - 1), k);
     }
 
-    /// Ends the bits with a 1 bit, so that `BitReader::terminated()` can find
-    /// the end, and pads the last byte with zeros.
-    pub fn finish_terminated(mut self) -> B {
-        self.write(1, 1);
-        self.finish_padded()
-    }
-
     /// Pads the last byte with zeros.
     pub fn finish_padded(mut self) -> B {
         if self.len > 0 {
@@ -64,8 +57,6 @@ pub struct BitReader<'a> {
     bytes: &'a [u8],
     /// Position in bits.
     pos: usize,
-    /// End of the bits, in bits.
-    len: usize,
     /// Last (up to) 8 bytes, zero padded, so that every read is a fixed size
     /// load.
     tail: u64,
@@ -73,15 +64,6 @@ pub struct BitReader<'a> {
 }
 
 impl<'a> BitReader<'a> {
-    /// Reads bits ended with `finish_terminated()`, or `None` if the
-    /// terminating bit is missing.
-    pub fn terminated(bytes: &'a [u8]) -> Option<BitReader<'a>> {
-        let last = *bytes.last().filter(|b| **b != 0)?;
-        let mut reader = BitReader::at(bytes, 0);
-        reader.len = bytes.len() * 8 - last.leading_zeros() as usize - 1;
-        Some(reader)
-    }
-
     /// Reads bits starting at bit `pos`, up to the end of `bytes`.
     pub fn at(bytes: &'a [u8], pos: usize) -> BitReader<'a> {
         let tail = match bytes.last_chunk() {
@@ -94,16 +76,9 @@ impl<'a> BitReader<'a> {
         BitReader {
             bytes,
             pos,
-            len: bytes.len() * 8,
             tail,
             tail_start: bytes.len().saturating_sub(8),
         }
-    }
-
-    /// Whether there are bits left before the end.
-    #[inline]
-    pub fn has_remaining(&self) -> bool {
-        self.pos < self.len
     }
 
     /// The 64 bits from the current position (zero padded at the end), of
@@ -189,28 +164,10 @@ mod tests {
     fn read(reader: &mut BitReader<'_>, items: &[Item]) {
         for &item in items {
             match item {
-                Item::Bits(value, bits) => {
-                    assert!(reader.has_remaining() || bits == 0);
-                    assert_eq!(reader.read(bits), value);
-                }
+                Item::Bits(value, bits) => assert_eq!(reader.read(bits), value),
                 Item::Rice(value, k) => assert_eq!(reader.read_rice(k), value),
             }
         }
-    }
-
-    #[test]
-    fn test_terminated_roundtrip() {
-        arbtest(|u| {
-            let items = items(u)?;
-            let mut buf = Vec::new();
-            let mut writer = BitWriter::new(&mut buf);
-            write(&mut writer, &items);
-            writer.finish_terminated();
-            let mut reader = BitReader::terminated(&buf).unwrap();
-            read(&mut reader, &items);
-            assert!(!reader.has_remaining());
-            Ok(())
-        });
     }
 
     #[test]

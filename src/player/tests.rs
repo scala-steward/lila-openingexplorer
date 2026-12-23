@@ -130,7 +130,7 @@ fn naive(
     let mut entries: HashMap<(Color, PositionKey), PlayerEntry> = HashMap::new();
     for (index, (game, positions)) in games.iter().enumerate() {
         let mut pos = game.as_borrowed().initial_position().unwrap();
-        let mut decoder = game.moves.decode().unwrap();
+        let mut decoder = game.moves.decode();
         let mut last: BTreeMap<PositionKey, PackedUciMove> = BTreeMap::new();
         let mut ply = 0;
         while ply < MAX_PLY

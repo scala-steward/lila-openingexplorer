@@ -1814,7 +1814,7 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 [[package]]
 name = "pgn-reader"
 version = "0.29.2"
-source = "git+https://github.com/niklasf/shakmaty?branch=main#a573408799fe4cf36742873d2e45ba502d912f7d"
+source = "git+https://github.com/niklasf/shakmaty?branch=main#84039d9d890c61f9bf3fbf0e638bfd56a1c038c2"
 dependencies = [
  "btoi",
  "memchr",
@@ -2398,7 +2398,7 @@ dependencies = [
 [[package]]
 name = "shakmaty"
 version = "0.30.3"
-source = "git+https://github.com/niklasf/shakmaty?branch=main#a573408799fe4cf36742873d2e45ba502d912f7d"
+source = "git+https://github.com/niklasf/shakmaty?branch=main#84039d9d890c61f9bf3fbf0e638bfd56a1c038c2"
 dependencies = [
  "arbitrary",
  "arrayvec",

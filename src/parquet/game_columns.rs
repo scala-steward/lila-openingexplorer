@@ -323,7 +323,7 @@ impl GameColumns {
         self.setup
             .push(game.setup.map(|setup| ByteArray::from(setup.as_bytes())));
 
-        self.moves.push(ByteArray::from(game.moves.0));
+        self.moves.push(ByteArray::from(game.moves.into_bytes()));
 
         match game.event {
             Some(event) => {

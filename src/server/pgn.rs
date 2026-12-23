@@ -129,7 +129,7 @@ mod tests {
                 game_url: None,
                 fide_ids: ByColor::default(),
             }),
-            moves: &moves.0,
+            moves: moves.as_bytes(),
         };
         let pgn = masters_pgn("aAbqI4ey".parse().unwrap(), &game).unwrap();
         assert_eq!(

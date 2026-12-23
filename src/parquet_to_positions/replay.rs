@@ -223,7 +223,7 @@ mod tests {
         let moves = encoder.finish();
 
         let mut replayer = Replayer::default();
-        replayer.replay(initial, &moves.0);
+        replayer.replay(initial, moves.as_bytes());
         let mut visits: Vec<_> = replayer.visits.into_iter().collect();
         visits.sort_by_key(|(_, visit)| visit.ply);
         visits

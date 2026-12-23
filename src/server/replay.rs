@@ -116,7 +116,7 @@ mod tests {
                 rating_mode: RatingMode::Rated,
                 setup: None,
                 event: None,
-                moves: &moves.0,
+                moves: moves.as_bytes(),
             };
             find_visit(&game, &PositionKey::new(pos))
                 .unwrap()

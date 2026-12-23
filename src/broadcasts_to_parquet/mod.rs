@@ -166,7 +166,7 @@ fn content_key(game: &LichessGame) -> [u8; 16] {
         game.setup
             .as_ref()
             .map_or(&b""[..], |setup| setup.as_bytes()),
-        &game.moves.0,
+        game.moves.as_bytes(),
     ] {
         hasher.update((part.len() as u64).to_le_bytes());
         hasher.update(part);

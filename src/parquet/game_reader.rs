@@ -458,7 +458,7 @@ mod tests {
             rating_mode: RatingMode::Rated,
             setup: None,
             event,
-            moves: PackedMoves(vec![0x12, 0x34]),
+            moves: PackedMoves::try_from_bytes(vec![0x12, 0x34]).unwrap(),
         }
     }
 

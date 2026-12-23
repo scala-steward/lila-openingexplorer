@@ -462,7 +462,7 @@ impl LichessGame {
             rating_mode: self.rating_mode,
             setup: self.setup.as_ref().map(PackedSetup::as_bytes),
             event: self.event.as_ref().map(EventInfo::as_borrowed),
-            moves: &self.moves.0,
+            moves: self.moves.as_bytes(),
         }
     }
 
@@ -593,7 +593,7 @@ impl<'a> BorrowedLichessGame<'a> {
                 .setup
                 .map(|bytes| PackedSetup::try_from_bytes(bytes).expect("valid setup")),
             event: self.event.map(BorrowedEventInfo::into_owned),
-            moves: PackedMoves(self.moves.to_vec()),
+            moves: PackedMoves::try_from_bytes(self.moves.to_vec()).expect("valid moves"),
         }
     }
 

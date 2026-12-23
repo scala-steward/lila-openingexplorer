@@ -577,7 +577,7 @@ mod tests {
             .unwrap();
         assert!(truncated);
         let mut pos = game.initial_position().unwrap();
-        let mut decoder = game.moves.decode().unwrap();
+        let mut decoder = game.moves.decode();
         let mut plies = 0;
         while let Some(m) = decoder.decode_next(&pos).unwrap() {
             pos.play_unchecked(m);

@@ -57,7 +57,7 @@ impl PlayerGame {
             opponent_title: self.opponent_title.as_deref(),
             player_title: self.player_title.as_deref(),
             setup: self.setup.as_ref().map(PackedSetup::as_bytes),
-            moves: &self.moves.0,
+            moves: self.moves.as_bytes(),
         }
     }
 
@@ -212,7 +212,7 @@ impl<'a> BorrowedPlayerGame<'a> {
             setup: self
                 .setup
                 .map(|bytes| PackedSetup::try_from_bytes(bytes).expect("valid setup")),
-            moves: PackedMoves(self.moves.to_vec()),
+            moves: PackedMoves::try_from_bytes(self.moves.to_vec()).expect("valid moves"),
         }
     }
 }

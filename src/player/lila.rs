@@ -479,7 +479,7 @@ mod tests {
 
     fn setup_plies(game: &PlayerGame) -> usize {
         let pos = game.as_borrowed().initial_position().unwrap();
-        let mut decoder = game.moves.decode().unwrap();
+        let mut decoder = game.moves.decode();
         let mut pos = pos;
         let mut plies = 0;
         while let Some(m) = decoder.decode_next(&pos).unwrap() {

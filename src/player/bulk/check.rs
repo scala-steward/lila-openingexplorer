@@ -91,7 +91,7 @@ fn expected_games(
 fn naive(games: &[PlayerGame]) -> HashMap<(Color, PositionKey), (VariantPosition, PlayerEntry)> {
     let mut entries: HashMap<(Color, PositionKey), (VariantPosition, PlayerEntry)> = HashMap::new();
     for (seq, game) in games.iter().enumerate() {
-        let (Ok(mut pos), Ok(mut decoder)) =
+        let (Ok(mut pos), mut decoder) =
             (game.as_borrowed().initial_position(), game.moves.decode())
         else {
             continue;
