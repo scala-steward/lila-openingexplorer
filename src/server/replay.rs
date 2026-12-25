@@ -36,7 +36,11 @@ pub fn find_visit(
         fn call<P: Position>(mut self, pos: &mut P) -> Option<Visit> {
             let mut hash: Zobrist128 = pos.zobrist_hash(EnPassantMode::Legal);
             let mut found = None;
-            while let Some(m) = self.decoder.decode_next(pos).expect("valid moves") {
+            while let Some(m) = self
+                .decoder
+                .decode_next_unchecked(pos)
+                .expect("valid moves")
+            {
                 if PositionKey::from_zobrist(hash, self.variant) == self.target {
                     found = Some(Visit {
                         m: PackedUciMove::pack(m.to_uci(CastlingMode::Chess960)),

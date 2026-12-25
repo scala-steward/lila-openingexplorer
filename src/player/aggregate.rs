@@ -42,7 +42,10 @@ pub fn replay(
             let mut hash: Zobrist128 = pos.zobrist_hash(EnPassantMode::Legal);
             let mut ply = 0;
             while ply < self.max_ply
-                && let Some(m) = self.decoder.decode_next(pos).expect("valid moves")
+                && let Some(m) = self
+                    .decoder
+                    .decode_next_unchecked(pos)
+                    .expect("valid moves")
             {
                 self.visits
                     .insert(hash, PackedUciMove::pack(m.to_uci(CastlingMode::Chess960)));
@@ -94,7 +97,10 @@ pub fn find_visit(
             let mut found = None;
             let mut ply = 0;
             while ply < self.max_ply
-                && let Some(m) = self.decoder.decode_next(pos).expect("valid moves")
+                && let Some(m) = self
+                    .decoder
+                    .decode_next_unchecked(pos)
+                    .expect("valid moves")
             {
                 if PositionKey::from_zobrist(hash, self.variant) == *self.target {
                     found = Some(PackedUciMove::pack(m.to_uci(CastlingMode::Chess960)));

@@ -176,7 +176,7 @@ fn direct(
     let mut moves = PackedMoves::encoder_with_capacity(MAX_PLY);
     let mut plies: u16 = 0;
     if let Ok(mut decoder) = PackedMovesDecoder::new(game.moves) {
-        while let Ok(Some(m)) = decoder.decode_next(&pos) {
+        while let Ok(Some(m)) = decoder.decode_next_unchecked(&pos) {
             if usize::from(plies) < MAX_PLY {
                 moves.encode_next(&pos, m);
             }

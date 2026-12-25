@@ -123,7 +123,11 @@ impl Replayer {
             fn call<P: Position>(mut self, pos: &mut P) -> Self::Output {
                 let mut hash: Zobrist128 = pos.zobrist_hash(EnPassantMode::Legal);
                 let mut ply = 0;
-                while let Some(m) = self.decoder.decode_next(pos).expect("valid moves") {
+                while let Some(m) = self
+                    .decoder
+                    .decode_next_unchecked(pos)
+                    .expect("valid moves")
+                {
                     let packed = PackedUciMove::pack(m.to_uci(CastlingMode::Chess960));
                     self.visits
                         .entry(hash)
